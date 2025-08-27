@@ -1,0 +1,50 @@
+<!-- in frontend/templates/problem_detail.html -->
+{{ template "layout.html" . }}
+
+{{ define "title" }}{{ .Problem.Title }}{{ end }}
+
+{{ define "content" }}
+
+{{ if .SuccessMessage }}
+<div class="alert success">{{ .SuccessMessage }}</div>
+{{ end }}
+{{ if .ErrorMessage }}
+<div class="alert error">{{ .ErrorMessage }}</div>
+{{ end }}
+
+<article>
+    <header>
+        <h2>{{ .Problem.Title }}</h2>
+    </header>
+
+    <div class="grid">
+        <p><strong>Time Limit:</strong> {{ .Problem.TimeLimit }} ms</p>
+        <p><strong>Memory Limit:</strong> {{ .Problem.MemoryLimit }} MB</p>
+    </div>
+
+    <section>
+        <h4>Statement:</h4>
+        <p>{{ .Problem.Statement }}</p>
+
+        <h4>Example Test Case:</h4>
+        <h6>Input:</h6>
+        <pre><code>{{ .Problem.Input }}</code></pre>
+
+        <h6>Expected Output:</h6>
+        <pre><code>{{ .Problem.Output }}</code></pre>
+    </section>
+</article>
+
+<article>
+    <h4>Submit Your Code (Golang only)</h4>
+    <form action="/problems/{{ .Problem.ID }}/submit" method="POST">
+        <label for="code">Your Code</label>
+        <textarea id="code" name="code" rows="20" placeholder="// Write your Go code here" required></textarea>
+        
+        <input type="hidden" name="problem_id" value="{{ .Problem.ID }}">
+        
+        <button type="submit">Submit Solution</button>
+    </form>
+</article>
+
+{{ end }}

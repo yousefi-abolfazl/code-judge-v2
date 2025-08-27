@@ -1,0 +1,53 @@
+<!-- in frontend/templates/problems.html -->
+{{ template "layout.html" . }}
+
+{{ define "title" }}Problems - Code Judge{{ end }}
+
+{{ define "content" }}
+<header>
+    <h2>All Published Problems</h2>
+</header>
+
+<figure>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Title</th>
+                <th scope="col">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ range .Problems }}
+            <tr>
+                <th scope="row">{{ .ID }}</th>
+                <td><a href="/problems/{{ .ID }}">{{ .Title }}</a></td>
+                <td>
+                    <span class="pico-color-green-500">Solved</span>
+                </td>
+            </tr>
+            {{ else }}
+            <tr>
+                <td colspan="3">No published problems found.</td>
+            </tr>
+            {{ end }}
+        </tbody>
+    </table>
+</figure>
+
+<nav>
+    <ul>
+        {{ if gt .Page 1 }}
+        <li><a href="/problems?page={{ .PrevPage }}" role="button" class="secondary">Previous</a></li>
+        {{ end }}
+    </ul>
+    <ul>
+        <li>Page {{ .Page }} of {{ .TotalPages }}</li>
+    </ul>
+    <ul>
+        {{ if lt .Page .TotalPages }}
+        <li><a href="/problems?page={{ .NextPage }}" role="button">Next</a></li>
+        {{ end }}
+    </ul>
+</nav>
+{{ end }}

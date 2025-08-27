@@ -1,0 +1,12 @@
+<!-- in frontend/templates/index.html -->
+{{ template "layout.html" . }}
+
+{{ define "title" }}Welcome - Code Judge{{ end }}
+
+{{ define "content" }}
+<div class="hero">
+    <h1>Welcome to Code Judge</h1>
+    <p>The online platform for competitive programming.</p>
+    <a href="/problems" role="button">View Problems</a>
+</div>
+{{ end }}

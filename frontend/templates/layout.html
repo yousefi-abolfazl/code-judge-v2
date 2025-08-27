@@ -1,0 +1,39 @@
+<!-- in frontend/templates/layout.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <title>{{ block "title" . }}Code Judge{{ end }}</title>
+</head>
+<body>
+    <nav class="container-fluid">
+        <ul>
+            <li><strong><a href="/">Code Judge</a></strong></li>
+        </ul>
+        <ul>
+            {{ if .IsLoggedIn }}
+                <li><a href="/problems">Problems</a></li>
+                <li><a href="/problems/new">Create Problem</a></li>
+                <li><a href="/submissions/me">My Submissions</a></li>
+                <li><a href="/users/{{ .UserID }}">My Profile</a></li>
+                <li><a href="/logout">Logout</a></li>
+            {{ else }}
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register">Register</a></li>
+            {{ end }}
+        </ul>
+    </nav>
+
+    <main class="container">
+        {{ block "content" . }}
+        {{ end }}
+    </main>
+
+    <footer class="container">
+        <small>Built with Go and Gin</small>
+    </footer>
+</body>
+</html>
